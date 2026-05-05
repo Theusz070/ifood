@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seu Prato Aqui - Delivery de Comida</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #ffffff;
+            color: #111827;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body.dark-mode {
+            background-color: #1f2937;
+            color: #f3f4f6;
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background-color: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        body.dark-mode header {
+            background-color: #1f2937;
+            border-bottom-color: #374151;
+        }
+
+        .header-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background-color: #ef4444;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.125rem;
+        }
+
+        .logo-text {
+            font-weight: bold;
+            font-size: 1.25rem;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .location {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        body.dark-mode .location {
+            color: #9ca3af;
+        }
+
+        .language-selector {
+            display: flex;
+            gap: 0.25rem;
+            background-color: #f3f4f6;
+            border-radius: 6px;
+            padding: 0.25rem;
+        }
+
+        body.dark-mode .language-selector {
+            background-color: #374151;
+        }
+
+        .lang-btn {
+            padding: 0.5rem 0.75rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .lang-btn.active {
+            background-color: #ef4444;
+            color: white;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            padding: 0.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            font-size: 1.25rem;
+        }
+
+        body.dark-mode .theme-toggle {
+            border-color: #374151;
+        }
+
+        .cart-btn {
+            position: relative;
+            background-color: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: background-color 0.2s;
+            font-size: 1rem;
+        }
+
+        .cart-btn:hover {
+            background-color: #dc2626;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: white;
+            color: #ef4444;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+            padding: 3rem 1rem;
+            text-align: left;
+        }
+
+        .hero-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .hero h2 {
+            font-size: 2.25rem;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Filters */
+        .filters-section {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .filters-section h3 {
+            font-size: 1.125rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid #e5e7eb;
+            background-color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+            font-size: 0.875rem;
+        }
+
+        body.dark-mode .filter-btn {
+            background-color: #374151;
+            border-color: #374151;
+            color: #f3f4f6;
+        }
+
+        .filter-btn.active {
+            background-color: #ef4444;
+            color: white;
+            border-color: #ef4444;
+        }
+
+        .filter-btn:hover {
+            background-color: #f3f4f6;
+        }
+
+        body.dark-mode .filter-btn:hover {
+            background-color: #4b5563;
+        }
+
+        /* Restaurants Grid */
+        .restaurants-section {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1rem 4rem;
+        }
+
+        .restaurants-section h3 {
+            font-size: 1.875rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+        }
+
+        .restaurants-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .restaurant-card {
+            background-color: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        body.dark-mode .restaurant-card {
+            background-color: #1f2937;
+            border-color: #374151;
+        }
+
+        .restaurant-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .restaurant-image {
+            width: 100%;
+            height: 200px;
+            background-color: #e5e7eb;
+            object-fit: cover;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        body.dark-mode .restaurant-image {
+            background-color: #374151;
+        }
+
+        .restaurant-rating {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            background-color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .restaurant-info {
+            padding: 1rem;
+        }
+
+        .restaurant-name {
+            font-weight: bold;
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .restaurant-desc {
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-bottom: 0.75rem;
+        }
+
+        body.dark-mode .restaurant-desc {
+            color: #9ca3af;
+        }
+
+        .restaurant-footer {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        body.dark-mode .restaurant-footer {
+            color: #9ca3af;
+        }
+
+        .restaurant-footer span {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 8px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        body.dark-mode .modal-content {
+            background-color: #1f2937;
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        body.dark-mode .modal-header {
+            border-bottom-color: #374151;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #111827;
+        }
+
+        body.dark-mode .modal-close {
+            color: #f3f4f6;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .menu-category {
+            margin-bottom: 2rem;
+        }
+
+        .menu-category h4 {
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #ef4444;
+        }
+
+        .menu-item {
+            padding: 1rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            margin-bottom: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        body.dark-mode .menu-item {
+            border-color: #374151;
+        }
+
+        .menu-item-info h5 {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .menu-item-desc {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        body.dark-mode .menu-item-desc {
+            color: #9ca3af;
+        }
+
+        .menu-item-price {
+            font-weight: bold;
+            color: #ef4444;
+            font-size: 1.125rem;
+        }
+
+        .menu-item-btn {
+            background-color: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+
+        .menu-item-btn:hover {
+            background-color: #dc2626;
+        }
+
+        /* Cart Page */
+        .cart-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+
+        .cart-empty h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-items {
+            margin-bottom: 2rem;
+        }
+
+        .cart-item {
+            background-color: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        body.dark-mode .cart-item {
+            background-color: #1f2937;
+            border-color: #374151;
+        }
+
+        .cart-item-info h4 {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .cart-item-price {
+            color: #ef4444;
+            font-weight: bold;
+        }
+
+        .cart-item-qty {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .qty-btn {
+            background-color: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .qty-btn:hover {
+            background-color: #dc2626;
+        }
+
+        .remove-btn {
+            background-color: #ef5350;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .remove-btn:hover {
+            background-color: #e53935;
+        }
+
+        .cart-summary {
+            background-color: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        body.dark-mode .cart-summary {
+            background-color: #1f2937;
+            border-color: #374151;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+        }
+
+        .summary-row.total {
+            border-top: 2px solid #e5e7eb;
+            padding-top: 1rem;
+            font-size: 1.125rem;
+            font-weight: bold;
+        }
+
+        body.dark-mode .summary-row.total {
+            border-top-color: #374151;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background-color: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 1rem;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .checkout-btn:hover {
+            background-color: #dc2626;
+        }
+
+        .back-btn {
+            background-color: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            transition: all 0.2s;
+        }
+
+        body.dark-mode .back-btn {
+            background-color: #374151;
+            border-color: #374151;
+            color: #f3f4f6;
+        }
+
+        .back-btn:hover {
+            background-color: #f3f4f6;
+        }
+
+        body.dark-mode .back-btn:hover {
+            background-color: #4b5563;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #111827;
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 4rem;
+        }
+
+        body.dark-mode footer {
+            background-color: #0f172a;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .restaurants-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-icon">S</div>
+                <div class="logo-text" id="appTitle">Seu Prato Aqui</div>
+            </div>
+            <div class="header-right">
+                <div class="location">
+                    <span>📍</span>
+                    <span id="appLocation">Matelândia</span>
+                </div>
+                <div class="language-selector">
+                    <button class="lang-btn active" onclick="app.setLanguage('pt')">PT</button>
+                    <button class="lang-btn" onclick="app.setLanguage('es')">ES</button>
+                </div>
+                <button class="theme-toggle" id="themeToggle" onclick="app.toggleTheme()">🌙</button>
+                <button class="cart-btn" onclick="app.showCart()">
+                    🛒 <span class="cart-count" id="cartCount"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <div id="homePage" class="page active">
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-container">
+                <h2 id="heroTitle">Fome de quê?</h2>
+                <p id="heroSubtitle">Encontre seus restaurantes favoritos em Matelândia</p>
+            </div>
+        </section>
+
+        <!-- Filters -->
+        <section class="filters-section">
+            <h3 id="filterTitle">Filtrar por tipo de comida</h3>
+            <div class="filter-buttons" id="filterButtons"></div>
+        </section>
+
+        <!-- Restaurants -->
+        <section class="restaurants-section">
+            <h3 id="restaurantsTitle">Restaurantes</h3>
+            <div class="restaurants-grid" id="restaurantsGrid"></div>
+        </section>
+    </div>
+
+    <!-- Cart Page -->
+    <div id="cartPage" class="page">
+        <div class="cart-container">
+            <button class="back-btn" onclick="app.showHome()">← Voltar</button>
+            <div id="cartContent"></div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="restaurantModal" class="modal" onclick="if(event.target.id === 'restaurantModal') app.closeModal()">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle"></h3>
+                <button class="modal-close" onclick="app.closeModal()">×</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p id="footerText">© 2024 Seu Prato Aqui. Todos os direitos reservados.</p>
+        <p id="footerLocation">Matelândia, Paraná</p>
+    </footer>
+
+    <script>
+        // Translations
+        const translations = {
+            pt: {
+                'app.title': 'Seu Prato Aqui',
+                'app.location': 'Matelândia',
+                'app.hero.title': 'Fome de quê?',
+                'app.hero.subtitle': 'Encontre seus restaurantes favoritos em Matelândia',
+                'app.filter.title': 'Filtrar por tipo de comida',
+                'app.filter.all': 'Todos',
+                'app.restaurants.title': 'Restaurantes',
+                'app.cart.empty': 'Seu carrinho está vazio',
+                'app.cart.empty.desc': 'Comece a adicionar itens para fazer um pedido',
+                'app.cart.summary': 'Resumo do Pedido',
+                'app.cart.subtotal': 'Subtotal',
+                'app.cart.delivery': 'Taxa de Entrega',
+                'app.cart.total': 'Total',
+                'app.cart.checkout': 'Finalizar Pedido',
+                'app.footer': '© 2024 Seu Prato Aqui. Todos os direitos reservados.',
+                'app.footer.location': 'Matelândia, Paraná',
+            },
+            es: {
+                'app.title': 'Tu Plato Aquí',
+                'app.location': 'Matelândia',
+                'app.hero.title': '¿Hambre de qué?',
+                'app.hero.subtitle': 'Encuentra tus restaurantes favoritos en Matelândia',
+                'app.filter.title': 'Filtrar por tipo de comida',
+                'app.filter.all': 'Todos',
+                'app.restaurants.title': 'Restaurantes',
+                'app.cart.empty': 'Tu carrito está vacío',
+                'app.cart.empty.desc': 'Comienza a agregar artículos para hacer un pedido',
+                'app.cart.summary': 'Resumen del Pedido',
+                'app.cart.subtotal': 'Subtotal',
+                'app.cart.delivery': 'Tarifa de Entrega',
+                'app.cart.total': 'Total',
+                'app.cart.checkout': 'Finalizar Pedido',
+                'app.footer': '© 2024 Tu Plato Aquí. Todos los derechos reservados.',
+                'app.footer.location': 'Matelândia, Paraná',
+            }
+        };
+
+        // Restaurants Data
+        const restaurants = [
+            {
+                id: '1',
+                name: 'Castelletto Dal Pozzo',
+                description: 'Restaurante italiano sofisticado',
+                rating: 4.5,
+                deliveryTime: 35,
+                phone: '(45) 3254-1234',
+                cuisine: 'Italiana',
+                emoji: '🍝',
+                menu: [
+                    { id: '1-1', name: 'Risoto ai Funghi', description: 'Risoto cremoso com cogumelos', price: 62.90, category: 'Prato Principal' },
+                    { id: '1-2', name: 'Pasta Fresca', description: 'Tagliatelle caseira com molho Bolonhesa', price: 55.90, category: 'Prato Principal' },
+                    { id: '1-3', name: 'Tiramisu Classico', description: 'Sobremesa italiana tradicional', price: 29.90, category: 'Sobremesa' },
+                ]
+            },
+            {
+                id: '2',
+                name: 'Restaurante O Porao',
+                description: 'Comida caseira com ambiente aconchegante',
+                rating: 4.4,
+                deliveryTime: 25,
+                phone: '(45) 3254-5678',
+                cuisine: 'Caseira',
+                emoji: '🍲',
+                menu: [
+                    { id: '2-1', name: 'Arroz com Frango', description: 'Arroz solto com frango desfiado', price: 32.90, category: 'Prato Principal' },
+                    { id: '2-2', name: 'Feijoada Completa', description: 'Feijoada tradicional com acompanhamentos', price: 38.90, category: 'Prato Principal' },
+                    { id: '2-3', name: 'Pave de Chocolate', description: 'Pave caseiro com chocolate', price: 14.90, category: 'Sobremesa' },
+                ]
+            },
+            {
+                id: '3',
+                name: 'Cowboy Pizzaria',
+                description: 'Pizzas artesanais e pratos grill',
+                rating: 3.8,
+                deliveryTime: 30,
+                phone: '(45) 3254-9012',
+                cuisine: 'Pizzaria',
+                emoji: '🍕',
+                menu: [
+                    { id: '3-1', name: 'Pizza Margherita', description: 'Tomate, mozzarela e manjericão', price: 45.90, category: 'Pizza' },
+                    { id: '3-2', name: 'Pizza Calabresa', description: 'Calabresa, cebola e azeitonas', price: 48.90, category: 'Pizza' },
+                    { id: '3-3', name: 'Chopp Gelado', description: 'Bebida gelada', price: 12.90, category: 'Bebida' },
+                ]
+            },
+            {
+                id: '4',
+                name: 'Churrascaria do Matelandia',
+                description: 'Churrasco premium com rodízio',
+                rating: 4.7,
+                deliveryTime: 40,
+                phone: '(45) 3254-3456',
+                cuisine: 'Churrascaria',
+                emoji: '🥩',
+                menu: [
+                    { id: '4-1', name: 'Picanha Grelhada', description: 'Picanha suculenta grelhada na brasa', price: 89.90, category: 'Carnes' },
+                    { id: '4-2', name: 'Costela Bovina', description: 'Costela macia e suculenta', price: 79.90, category: 'Carnes' },
+                    { id: '4-3', name: 'Refrigerante', description: 'Bebida gelada', price: 8.90, category: 'Bebida' },
+                ]
+            },
+            {
+                id: '5',
+                name: 'Hamburgueria Nostra Casa',
+                description: 'Hambúrgueres artesanais gourmet',
+                rating: 4.6,
+                deliveryTime: 20,
+                phone: '(45) 3254-2579',
+                cuisine: 'Hamburgueria',
+                emoji: '🍔',
+                menu: [
+                    { id: '5-1', name: 'Chipotle Burguer', description: 'Hambúrguer com molho chipotle', price: 32.90, category: 'Hambúrguer' },
+                    { id: '5-2', name: 'Hamburguer Especial', description: 'Hambúrguer com bacon e queijo', price: 28.90, category: 'Hambúrguer' },
+                    { id: '5-3', name: 'Batata Frita com Cheddar', description: 'Batata crocante com cheddar derretido', price: 22.90, category: 'Acompanhamento' },
+                ]
+            },
+            {
+                id: '6',
+                name: 'Bar Dos Amigos',
+                description: 'Bar com petiscos e bebidas variadas',
+                rating: 4.2,
+                deliveryTime: 15,
+                phone: '(45) 3254-7890',
+                cuisine: 'Bar',
+                emoji: '🍺',
+                menu: [
+                    { id: '6-1', name: 'Chopp Gelado', description: 'Chopp artesanal gelado', price: 15.90, category: 'Bebida' },
+                    { id: '6-2', name: 'Petisco Variado', description: 'Tábua com queijos e embutidos', price: 45.90, category: 'Petisco' },
+                    { id: '6-3', name: 'Batata Chips', description: 'Batata crocante com sal', price: 12.90, category: 'Acompanhamento' },
+                ]
+            }
+        ];
+
+        // App State
+        const app = {
+            currentLanguage: 'pt',
+            isDarkMode: false,
+            cart: [],
+            currentRestaurant: null,
+
+            t(key) {
+                return translations[this.currentLanguage][key] || key;
+            },
+
+            init() {
+                this.loadPreferences();
+                this.loadCart();
+                this.renderRestaurants();
+                this.updateCartCount();
+            },
+
+            loadPreferences() {
+                const saved = localStorage.getItem('appPreferences');
+                if (saved) {
+                    const prefs = JSON.parse(saved);
+                    this.currentLanguage = prefs.language || 'pt';
+                    this.isDarkMode = prefs.darkMode || false;
+                }
+                this.applyTheme();
+                this.updateLanguage();
+            },
+
+            savePreferences() {
+                localStorage.setItem('appPreferences', JSON.stringify({
+                    language: this.currentLanguage,
+                    darkMode: this.isDarkMode
+                }));
+            },
+
+            setLanguage(lang) {
+                this.currentLanguage = lang;
+                this.updateLanguage();
+                this.savePreferences();
+            },
+
+            updateLanguage() {
+                document.getElementById('appTitle').textContent = this.t('app.title');
+                document.getElementById('appLocation').textContent = this.t('app.location');
+                document.getElementById('heroTitle').textContent = this.t('app.hero.title');
+                document.getElementById('heroSubtitle').textContent = this.t('app.hero.subtitle');
+                document.getElementById('filterTitle').textContent = this.t('app.filter.title');
+                document.getElementById('restaurantsTitle').textContent = this.t('app.restaurants.title');
+                document.getElementById('footerText').textContent = this.t('app.footer');
+                document.getElementById('footerLocation').textContent = this.t('app.footer.location');
+
+                document.querySelectorAll('.lang-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                document.querySelectorAll('.lang-btn').forEach(btn => {
+                    if (btn.textContent === this.currentLanguage.toUpperCase()) {
+                        btn.classList.add('active');
+                    }
+                });
+
+                this.renderRestaurants();
+            },
+
+            toggleTheme() {
+                this.isDarkMode = !this.isDarkMode;
+                this.applyTheme();
+                this.savePreferences();
+            },
+
+            applyTheme() {
+                const themeBtn = document.getElementById('themeToggle');
+                if (this.isDarkMode) {
+                    document.body.classList.add('dark-mode');
+                    themeBtn.textContent = '☀️';
+                } else {
+                    document.body.classList.remove('dark-mode');
+                    themeBtn.textContent = '🌙';
+                }
+            },
+
+            renderRestaurants(filter = null) {
+                const filtered = filter ? restaurants.filter(r => r.cuisine === filter) : restaurants;
+                const grid = document.getElementById('restaurantsGrid');
+                
+                let html = '';
+                filtered.forEach(restaurant => {
+                    html += `
+                        <div class="restaurant-card" onclick="app.openRestaurant('${restaurant.id}')">
+                            <div class="restaurant-image">
+                                <div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                                    <span style="font-size: 4rem;">${restaurant.emoji}</span>
+                                    <div class="restaurant-rating">⭐ ${restaurant.rating}</div>
+                                </div>
+                            </div>
+                            <div class="restaurant-info">
+                                <div class="restaurant-name">${restaurant.name}</div>
+                                <div class="restaurant-desc">${restaurant.description}</div>
+                                <div class="restaurant-footer">
+                                    <span>⏱️ ${restaurant.deliveryTime} min</span>
+                                    <span>📞 ${restaurant.phone}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                grid.innerHTML = html;
+
+                // Update filter buttons
+                const filterContainer = document.getElementById('filterButtons');
+                const cuisines = [...new Set(restaurants.map(r => r.cuisine))];
+                let filterHtml = `<button class="filter-btn active" onclick="app.renderRestaurants(); app.updateFilterButtons(null)">${this.t('app.filter.all')}</button>`;
+                cuisines.forEach(cuisine => {
+                    filterHtml += `<button class="filter-btn" onclick="app.renderRestaurants('${cuisine}'); app.updateFilterButtons('${cuisine}')">${cuisine}</button>`;
+                });
+                filterContainer.innerHTML = filterHtml;
+            },
+
+            updateFilterButtons(filter) {
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                event.target.classList.add('active');
+            },
+
+            openRestaurant(id) {
+                this.currentRestaurant = restaurants.find(r => r.id === id);
+                document.getElementById('modalTitle').textContent = this.currentRestaurant.name;
+                
+                const categories = [...new Set(this.currentRestaurant.menu.map(m => m.category))];
+                let html = '';
+                
+                categories.forEach(category => {
+                    html += `<div class="menu-category"><h4>${category}</h4>`;
+                    this.currentRestaurant.menu.filter(m => m.category === category).forEach(item => {
+                        html += `
+                            <div class="menu-item">
+                                <div class="menu-item-info">
+                                    <h5>${item.name}</h5>
+                                    <div class="menu-item-desc">${item.description}</div>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 1rem;">
+                                    <div class="menu-item-price">R$ ${item.price.toFixed(2)}</div>
+                                    <button class="menu-item-btn" onclick="app.addToCart('${item.id}', '${item.name}', ${item.price})">+</button>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    html += '</div>';
+                });
+                
+                document.getElementById('modalBody').innerHTML = html;
+                document.getElementById('restaurantModal').classList.add('active');
+            },
+
+            closeModal() {
+                document.getElementById('restaurantModal').classList.remove('active');
+            },
+
+            addToCart(itemId, itemName, price) {
+                const existing = this.cart.find(item => item.id === itemId);
+                if (existing) {
+                    existing.quantity++;
+                } else {
+                    this.cart.push({
+                        id: itemId,
+                        name: itemName,
+                        price: price,
+                        quantity: 1
+                    });
+                }
+                this.updateCartCount();
+                this.saveCart();
+                alert(`${itemName} adicionado ao carrinho!`);
+            },
+
+            updateCartCount() {
+                const count = this.cart.reduce((sum, item) => sum + item.quantity, 0);
+                const countEl = document.getElementById('cartCount');
+                countEl.textContent = count > 0 ? count : '';
+            },
+
+            saveCart() {
+                localStorage.setItem('cart', JSON.stringify(this.cart));
+            },
+
+            loadCart() {
+                const saved = localStorage.getItem('cart');
+                this.cart = saved ? JSON.parse(saved) : [];
+            },
+
+            removeFromCart(itemId) {
+                this.cart = this.cart.filter(item => item.id !== itemId);
+                this.updateCartCount();
+                this.saveCart();
+                this.renderCart();
+            },
+
+            updateQuantity(itemId, quantity) {
+                const item = this.cart.find(i => i.id === itemId);
+                if (item) {
+                    if (quantity <= 0) {
+                        this.removeFromCart(itemId);
+                    } else {
+                        item.quantity = quantity;
+                        this.updateCartCount();
+                        this.saveCart();
+                        this.renderCart();
+                    }
+                }
+            },
+
+            renderCart() {
+                const container = document.getElementById('cartContent');
+                
+                if (this.cart.length === 0) {
+                    container.innerHTML = `
+                        <div class="cart-empty">
+                            <h3>${this.t('app.cart.empty')}</h3>
+                            <p>${this.t('app.cart.empty.desc')}</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const subtotal = this.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                const delivery = 10;
+                const total = subtotal + delivery;
+
+                let html = '<div class="cart-items">';
+                this.cart.forEach(item => {
+                    html += `
+                        <div class="cart-item">
+                            <div class="cart-item-info">
+                                <h4>${item.name}</h4>
+                                <div class="cart-item-price">R$ ${item.price.toFixed(2)}</div>
+                            </div>
+                            <div class="cart-item-qty">
+                                <button class="qty-btn" onclick="app.updateQuantity('${item.id}', ${item.quantity - 1})">-</button>
+                                <span>${item.quantity}</span>
+                                <button class="qty-btn" onclick="app.updateQuantity('${item.id}', ${item.quantity + 1})">+</button>
+                                <button class="remove-btn" onclick="app.removeFromCart('${item.id}')">Remover</button>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+
+                html += `
+                    <div class="cart-summary">
+                        <div class="summary-row">
+                            <span>${this.t('app.cart.subtotal')}:</span>
+                            <span>R$ ${subtotal.toFixed(2)}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>${this.t('app.cart.delivery')}:</span>
+                            <span>R$ ${delivery.toFixed(2)}</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>${this.t('app.cart.total')}:</span>
+                            <span>R$ ${total.toFixed(2)}</span>
+                        </div>
+                        <button class="checkout-btn" onclick="alert('Pedido finalizado! Total: R$ ${total.toFixed(2)}')">${this.t('app.cart.checkout')}</button>
+                    </div>
+                `;
+
+                container.innerHTML = html;
+            },
+
+            showHome() {
+                document.getElementById('homePage').classList.add('active');
+                document.getElementById('cartPage').classList.remove('active');
+            },
+
+            showCart() {
+                this.renderCart();
+                document.getElementById('homePage').classList.remove('active');
+                document.getElementById('cartPage').classList.add('active');
+            }
+        };
+
+        // Initialize app
+        app.init();
+    </script>
+</body>
+</html>
